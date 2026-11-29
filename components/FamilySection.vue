@@ -28,7 +28,10 @@ const brideSide = computed(() => ({
           <span class="label">{{ groomSide.label }}</span>
           <p class="parent">{{ groomSide.father }}</p>
           <p class="parent">{{ groomSide.mother }}</p>
-          <p class="child">{{ groomSide.child }}</p>
+          <div class="child">
+            <span class="role">Chú rể</span>
+            <strong>{{ groomSide.child }}</strong>
+          </div>
         </div>
 
         <div class="divider" aria-hidden="true">
@@ -39,7 +42,10 @@ const brideSide = computed(() => ({
           <span class="label">{{ brideSide.label }}</span>
           <p class="parent">{{ brideSide.father }}</p>
           <p class="parent">{{ brideSide.mother }}</p>
-          <p class="child">{{ brideSide.child }}</p>
+          <div class="child">
+            <span class="role">Cô dâu</span>
+            <strong>{{ brideSide.child }}</strong>
+          </div>
         </div>
       </div>
     </div>
@@ -99,12 +105,27 @@ const brideSide = computed(() => ({
 }
 
 .child {
-  margin: 0.85rem 0 0;
-  padding-top: 0.75rem;
+  margin: 0.95rem 0 0;
+  padding-top: 0.85rem;
   border-top: 1px solid rgba(26, 47, 36, 0.1);
-  font-size: 0.95rem;
-  color: var(--muted);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.child .role {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.child strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.8vw, 1.75rem);
   font-weight: 600;
+  color: var(--forest);
+  line-height: 1.3;
 }
 
 .divider {
