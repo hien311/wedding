@@ -5,7 +5,6 @@ import CountdownSection from '~/components/CountdownSection.vue'
 import StorySection from '~/components/StorySection.vue'
 import EventSection from '~/components/EventSection.vue'
 import FamilySection from '~/components/FamilySection.vue'
-import GallerySection from '~/components/GallerySection.vue'
 import SiteFooter from '~/components/SiteFooter.vue'
 
 useReveal()
@@ -21,7 +20,6 @@ useResetScrollOnEntry()
       <CountdownSection />
       <StorySection />
       <FamilySection />
-      <GallerySection />
     </main>
     <SiteFooter />
   </div>

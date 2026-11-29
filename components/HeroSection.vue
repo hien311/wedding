@@ -61,8 +61,8 @@ onBeforeUnmount(() => {
         <a class="btn btn-primary" href="#event" @click="onSectionClick($event, '#event')">
           Xem sự kiện
         </a>
-        <a class="btn btn-ghost" href="#gallery" @click="onSectionClick($event, '#gallery')">
-          Xem ảnh cưới
+        <a class="btn btn-ghost" href="#countdown" @click="onSectionClick($event, '#countdown')">
+          Đếm ngược
         </a>
       </div>
     </div>

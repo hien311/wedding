@@ -17,17 +17,22 @@ const { wedding } = useAppConfig()
           class="event-card"
           :class="{ featured: item.featured }"
         >
-          <div class="calendar" aria-hidden="true">
-            <span class="month">Thg {{ item.month }}</span>
-            <strong class="day">{{ item.day }}</strong>
+          <div class="meta">
+            <div class="calendar" aria-hidden="true">
+              <span class="month">Thg {{ item.month }}</span>
+              <strong class="day">{{ item.day }}</strong>
+            </div>
+            <div class="when">
+              <p class="when-main">
+                <span class="time">{{ item.time }}</span>
+                <span class="sep">·</span>
+                <span class="date">{{ item.date }}</span>
+              </p>
+              <p v-if="item.lunar" class="lunar">{{ item.lunar }}</p>
+            </div>
           </div>
           <div class="body">
             <p class="badge">{{ item.title }}</p>
-            <p class="when">
-              <span class="time">{{ item.time }}</span>
-              <span class="sep">·</span>
-              <span class="date">{{ item.date }}</span>
-            </p>
             <p class="note">{{ item.note }}</p>
           </div>
         </article>
@@ -119,10 +124,8 @@ const { wedding } = useAppConfig()
 
 .event-card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.15rem;
-  align-items: center;
-  padding: 1.25rem 1.2rem;
+  gap: 0.95rem;
+  padding: 1.1rem 1rem;
   border-radius: 22px;
   background: rgba(247, 243, 236, 0.12);
   border: 1px solid rgba(247, 243, 236, 0.22);
@@ -135,9 +138,16 @@ const { wedding } = useAppConfig()
   border-color: rgba(247, 243, 236, 0.85);
 }
 
+.meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+}
+
 .calendar {
-  width: 88px;
-  border-radius: 16px;
+  width: 72px;
+  border-radius: 14px;
   overflow: hidden;
   text-align: center;
   background: rgba(26, 47, 36, 0.92);
@@ -152,10 +162,10 @@ const { wedding } = useAppConfig()
 .month {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.5rem 0.25rem 0.35rem;
+  padding: 0.42rem 0.2rem 0.3rem;
   background: rgba(184, 149, 108, 0.95);
   color: #1a2f24;
   font-weight: 600;
@@ -164,19 +174,66 @@ const { wedding } = useAppConfig()
 .day {
   display: block;
   font-family: var(--font-body);
-  font-size: 2.35rem;
+  font-size: 2.05rem;
   font-weight: 700;
   line-height: 1;
-  padding: 0.7rem 0 0.8rem;
+  padding: 0.58rem 0 0.65rem;
   letter-spacing: 0;
 }
 
-.badge {
+.when {
+  min-width: 0;
+}
+
+.when-main {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 5vw, 2.15rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.4rem;
+  line-height: 1.3;
+}
+
+.time {
+  font-size: clamp(1.55rem, 5vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.date {
+  font-size: clamp(1.05rem, 3.4vw, 1.2rem);
   font-weight: 600;
-  line-height: 1.15;
+}
+
+.sep {
+  opacity: 0.5;
+  font-size: 1.1rem;
+}
+
+.lunar {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  opacity: 0.72;
+  font-weight: 500;
+}
+
+.body {
+  min-width: 0;
+  padding-top: 0.15rem;
+  border-top: 1px solid rgba(26, 47, 36, 0.1);
+}
+
+.event-card:not(.featured) .body {
+  border-top-color: rgba(247, 243, 236, 0.18);
+}
+
+.badge {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--gold);
 }
 
@@ -184,34 +241,9 @@ const { wedding } = useAppConfig()
   color: var(--forest);
 }
 
-.when {
-  margin: 0.55rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem;
-  font-size: clamp(1.05rem, 3vw, 1.2rem);
-  line-height: 1.4;
-  opacity: 0.95;
-}
-
-.time {
-  font-size: clamp(1.55rem, 4.5vw, 1.9rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.date {
-  font-weight: 600;
-}
-
-.sep {
-  opacity: 0.5;
-}
-
 .note {
-  margin: 0.65rem 0 0;
-  font-size: clamp(1rem, 2.8vw, 1.12rem);
+  margin: 0.45rem 0 0;
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
   line-height: 1.5;
   opacity: 0.88;
 }
@@ -276,6 +308,31 @@ const { wedding } = useAppConfig()
   padding-inline: 1.5rem;
 }
 
+@media (min-width: 420px) {
+  .event-card {
+    padding: 1.25rem 1.2rem;
+    gap: 1.05rem;
+  }
+
+  .meta {
+    gap: 1rem;
+  }
+
+  .calendar {
+    width: 84px;
+  }
+
+  .month {
+    font-size: 0.78rem;
+    padding: 0.48rem 0.25rem 0.32rem;
+  }
+
+  .day {
+    font-size: 2.3rem;
+    padding: 0.65rem 0 0.75rem;
+  }
+}
+
 @media (min-width: 760px) {
   .events {
     grid-template-columns: 1fr 1fr;
@@ -287,11 +344,11 @@ const { wedding } = useAppConfig()
   }
 
   .calendar {
-    width: 96px;
+    width: 92px;
   }
 
   .day {
-    font-size: 2.5rem;
+    font-size: 2.45rem;
   }
 
   .map {

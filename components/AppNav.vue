@@ -5,7 +5,6 @@ const links = [
   { href: '#countdown', label: 'Đếm ngược' },
   { href: '#story', label: 'Lời mời' },
   { href: '#family', label: 'Thông gia' },
-  { href: '#gallery', label: 'Ảnh cưới' },
 ]
 
 function close() {

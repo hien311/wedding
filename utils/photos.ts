@@ -33,14 +33,6 @@ export const PHOTO_IDS = [
 
 export type PhotoId = (typeof PHOTO_IDS)[number]
 
-export function gallerySrc(id: PhotoId) {
-  return `/images/gallery/${id}.webp`
-}
-
-export function thumbSrc(id: PhotoId) {
-  return `/images/thumb/${id}.webp`
-}
-
 export function heroSrc(id: PhotoId) {
   return `/images/hero/${id}.webp`
 }
@@ -52,14 +44,4 @@ export const HERO_SLIDES: PhotoId[] = [
   'MIN04328',
   'MIN04755',
   'MIN04060',
-]
-
-/** Curated gallery — few strong shots only. */
-export const GALLERY_ORDER: PhotoId[] = [
-  'MIN04328',
-  'MIN04755',
-  'MIN04060',
-  'MIN04686',
-  'MIN04154',
-  'MIN04840',
 ]

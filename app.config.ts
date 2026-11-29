@@ -26,18 +26,20 @@ export default defineAppConfig({
     ],
     events: [
       {
-        title: 'BỮA CƠM THÂN MẬT',
+        title: 'DỰ BỮA CƠM THÂN MẬT',
         time: '10:00',
         date: 'Chủ Nhật · 13.12.2026',
+        lunar: 'Mùng 5 tháng 11 âm lịch',
         day: '13',
         month: '12',
-        note: 'Ngày tụ họp đầu tiên — rất mong được đón bạn.',
+        note: 'Hân hạnh được đón tiếp.',
         featured: true,
       },
       {
         title: 'LỄ THÀNH HÔN',
         time: '10:30',
         date: 'Thứ Hai · 14.12.2026',
+        lunar: 'Mùng 6 tháng 11 âm lịch',
         day: '14',
         month: '12',
         note: 'Lễ chính thức tại tư gia nhà trai.',
