@@ -6,11 +6,8 @@ const { wedding } = useAppConfig()
   <section id="event" class="section event">
     <div class="container">
       <div class="intro reveal">
-        <p class="section-label">Sự kiện</p>
-        <h2 class="section-title">Lịch trình hai ngày</h2>
-        <p class="section-lead">
-          Hai mốc quan trọng — xem giờ, ngày và địa điểm liền mạch bên dưới.
-        </p>
+        <p class="section-label">Lịch trình</p>
+        <h2 class="section-title">Hai ngày quan trọng</h2>
       </div>
 
       <div class="events reveal">
@@ -29,7 +26,7 @@ const { wedding } = useAppConfig()
             <p class="when">
               <span class="time">{{ item.time }}</span>
               <span class="sep">·</span>
-              <span>{{ item.date }}</span>
+              <span class="date">{{ item.date }}</span>
             </p>
             <p class="note">{{ item.note }}</p>
           </div>
@@ -61,9 +58,6 @@ const { wedding } = useAppConfig()
             >
               Mở Google Maps
             </a>
-            <a class="btn btn-map" href="#guest" @click="onSectionClick($event, '#guest')">
-              Gửi xác nhận
-            </a>
           </div>
         </div>
       </div>
@@ -93,32 +87,43 @@ const { wedding } = useAppConfig()
   position: relative;
   z-index: 1;
   color: var(--ivory);
-  padding: clamp(2.2rem, 5vw, 3.2rem);
+  padding-block: clamp(2.4rem, 5.5vw, 3.6rem);
+  padding-inline: clamp(0.85rem, 2.5vw, 1.35rem);
   border-radius: 28px;
 }
 
-.intro .section-title,
-.intro .section-lead {
+.intro .section-label {
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+  letter-spacing: 0.18em;
+}
+
+.intro .section-title {
   color: var(--ivory);
+  font-size: clamp(2.35rem, 7vw, 3.4rem);
+  line-height: 1.12;
 }
 
 .intro .section-lead {
-  opacity: 0.86;
+  color: var(--ivory);
+  opacity: 0.9;
+  font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+  line-height: 1.55;
+  max-width: 28rem;
 }
 
 .events {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
   display: grid;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
 .event-card {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 1rem;
+  gap: 1.15rem;
   align-items: center;
-  padding: 1.1rem;
-  border-radius: 20px;
+  padding: 1.25rem 1.2rem;
+  border-radius: 22px;
   background: rgba(247, 243, 236, 0.12);
   border: 1px solid rgba(247, 243, 236, 0.22);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
@@ -131,8 +136,8 @@ const { wedding } = useAppConfig()
 }
 
 .calendar {
-  width: 72px;
-  border-radius: 14px;
+  width: 88px;
+  border-radius: 16px;
   overflow: hidden;
   text-align: center;
   background: rgba(26, 47, 36, 0.92);
@@ -146,28 +151,30 @@ const { wedding } = useAppConfig()
 
 .month {
   display: block;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.4rem 0.25rem 0.25rem;
+  padding: 0.5rem 0.25rem 0.35rem;
   background: rgba(184, 149, 108, 0.95);
   color: #1a2f24;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .day {
   display: block;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 2.35rem;
+  font-weight: 700;
   line-height: 1;
-  padding: 0.55rem 0 0.65rem;
+  padding: 0.7rem 0 0.8rem;
+  letter-spacing: 0;
 }
 
 .badge {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-size: clamp(1.7rem, 5vw, 2.15rem);
   font-weight: 600;
   line-height: 1.15;
   color: var(--gold);
@@ -178,19 +185,24 @@ const { wedding } = useAppConfig()
 }
 
 .when {
-  margin: 0.45rem 0 0;
+  margin: 0.55rem 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
-  font-size: 0.95rem;
-  opacity: 0.92;
+  gap: 0.4rem;
+  font-size: clamp(1.05rem, 3vw, 1.2rem);
+  line-height: 1.4;
+  opacity: 0.95;
 }
 
 .time {
-  font-size: 1.35rem;
+  font-size: clamp(1.55rem, 4.5vw, 1.9rem);
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+.date {
+  font-weight: 600;
 }
 
 .sep {
@@ -198,51 +210,55 @@ const { wedding } = useAppConfig()
 }
 
 .note {
-  margin: 0.55rem 0 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  opacity: 0.82;
+  margin: 0.65rem 0 0;
+  font-size: clamp(1rem, 2.8vw, 1.12rem);
+  line-height: 1.5;
+  opacity: 0.88;
 }
 
 .venue-block {
-  margin-top: 1.5rem;
-  padding-top: 1.35rem;
+  margin-top: 1.85rem;
+  padding-top: 1.6rem;
   border-top: 1px solid rgba(247, 243, 236, 0.18);
   display: grid;
-  gap: 1.1rem;
+  gap: 1.25rem;
 }
 
 .venue span {
   display: block;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.7;
-  margin-bottom: 0.35rem;
+  opacity: 0.75;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
 }
 
 .venue strong {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.35rem, 3.5vw, 1.7rem);
-  line-height: 1.3;
+  font-size: clamp(1.7rem, 4.5vw, 2.2rem);
+  line-height: 1.25;
 }
 
 .venue p {
-  margin: 0.4rem 0 0;
-  opacity: 0.9;
-  max-width: 36rem;
+  margin: 0.55rem 0 0;
+  opacity: 0.95;
+  max-width: 40rem;
+  font-size: clamp(1.1rem, 3.2vw, 1.3rem);
+  line-height: 1.55;
+  font-weight: 500;
 }
 
 .map-wrap {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
 .map {
   width: 100%;
-  height: min(42vw, 260px);
-  min-height: 200px;
+  height: min(48vw, 300px);
+  min-height: 220px;
   border: 0;
   border-radius: 18px;
   background: rgba(0, 0, 0, 0.2);
@@ -254,26 +270,32 @@ const { wedding } = useAppConfig()
   gap: 0.75rem;
 }
 
-.btn-map {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.85rem 1.4rem;
-  border-radius: 999px;
-  border: 1px solid rgba(247, 243, 236, 0.35);
-  color: var(--ivory);
-  font-weight: 600;
+.map-link {
+  min-height: 52px;
+  font-size: 1.05rem;
+  padding-inline: 1.5rem;
 }
 
 @media (min-width: 760px) {
   .events {
     grid-template-columns: 1fr 1fr;
-    gap: 1.15rem;
+    gap: 1.25rem;
+  }
+
+  .event-card {
+    padding: 1.45rem 1.35rem;
+  }
+
+  .calendar {
+    width: 96px;
+  }
+
+  .day {
+    font-size: 2.5rem;
   }
 
   .map {
-    height: 280px;
+    height: 300px;
   }
 }
 </style>

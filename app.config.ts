@@ -11,14 +11,14 @@ export default defineAppConfig({
     countdowns: [
       {
         id: 'day-13',
-        title: 'Bữa cơm thân mật',
+        title: 'BỮA CƠM THÂN MẬT',
         at: '2026-12-13T10:00:00+07:00',
         dateLabel: 'Chủ Nhật · 13.12.2026',
         timeLabel: '10:00',
       },
       {
         id: 'day-14',
-        title: 'Lễ thành hôn',
+        title: 'LỄ THÀNH HÔN',
         at: '2026-12-14T10:30:00+07:00',
         dateLabel: 'Thứ Hai · 14.12.2026',
         timeLabel: '10:30',
@@ -26,7 +26,7 @@ export default defineAppConfig({
     ],
     events: [
       {
-        title: 'Bữa cơm thân mật',
+        title: 'BỮA CƠM THÂN MẬT',
         time: '10:00',
         date: 'Chủ Nhật · 13.12.2026',
         day: '13',
@@ -35,7 +35,7 @@ export default defineAppConfig({
         featured: true,
       },
       {
-        title: 'Lễ thành hôn',
+        title: 'LỄ THÀNH HÔN',
         time: '10:30',
         date: 'Thứ Hai · 14.12.2026',
         day: '14',

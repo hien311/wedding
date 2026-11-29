@@ -8,7 +8,7 @@ const { wedding } = useAppConfig()
       <div class="intro reveal">
         <p class="section-label">Đếm ngược</p>
         <h2 class="section-title">Hai ngày đáng nhớ</h2>
-        <p class="section-lead">13.12 cơm thân mật · 14.12 lễ thành hôn</p>
+        <p class="section-lead">13.12 Bữa Cơm Thân Mật · 14.12 Lễ Thành Hôn</p>
       </div>
 
       <div class="boards">

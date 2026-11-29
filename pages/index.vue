@@ -6,9 +6,7 @@ import StorySection from '~/components/StorySection.vue'
 import EventSection from '~/components/EventSection.vue'
 import FamilySection from '~/components/FamilySection.vue'
 import GallerySection from '~/components/GallerySection.vue'
-import GuestFormSection from '~/components/GuestFormSection.vue'
 import SiteFooter from '~/components/SiteFooter.vue'
-import CurtainIntro from '~/components/CurtainIntro.vue'
 
 useReveal()
 useResetScrollOnEntry()
@@ -16,16 +14,14 @@ useResetScrollOnEntry()
 
 <template>
   <div class="page">
-    <CurtainIntro />
     <AppNav />
     <main>
       <HeroSection />
+      <EventSection />
       <CountdownSection />
       <StorySection />
-      <EventSection />
       <FamilySection />
       <GallerySection />
-      <GuestFormSection />
     </main>
     <SiteFooter />
   </div>

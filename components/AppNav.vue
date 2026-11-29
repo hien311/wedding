@@ -1,12 +1,11 @@
 <script setup lang="ts">
 const open = ref(false)
 const links = [
+  { href: '#event', label: 'Lịch trình' },
   { href: '#countdown', label: 'Đếm ngược' },
   { href: '#story', label: 'Lời mời' },
-  { href: '#event', label: 'Sự kiện' },
   { href: '#family', label: 'Thông gia' },
   { href: '#gallery', label: 'Ảnh cưới' },
-  { href: '#guest', label: 'Xác nhận' },
 ]
 
 function close() {

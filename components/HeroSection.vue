@@ -58,8 +58,8 @@ onBeforeUnmount(() => {
       </h1>
       <p class="date">{{ wedding.dateLabel }}</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#guest" @click="onSectionClick($event, '#guest')">
-          Xác nhận tham dự
+        <a class="btn btn-primary" href="#event" @click="onSectionClick($event, '#event')">
+          Xem sự kiện
         </a>
         <a class="btn btn-ghost" href="#gallery" @click="onSectionClick($event, '#gallery')">
           Xem ảnh cưới
